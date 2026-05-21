@@ -1,0 +1,11 @@
+{
+  "name": "antigravity-diet",
+  "version": "1.0.0",
+  "description": "Late-night food craving prevention with physics-based UI interventions",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Antigravity Team",
+  "license": "MIT"
+}

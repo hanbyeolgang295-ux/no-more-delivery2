@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>그만 좀 먹어! - 타임락 야식 방어선</title>
+    <meta name="description" content="밤만 되면 약해지는 의지력을 물리적인 UI 무중력 움직임으로 제어하는 스마트 야식 방어선">
+    
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <!-- Starfield Simulation Background -->
+    <canvas id="starfield"></canvas>
+    
+    <!-- Main Interactive Container -->
+    <main class="container" id="app-container">
+        
+        <!-- Header Section -->
+        <header class="physics-item" id="app-header">
+            <h1 class="logo">그만 좀 먹어!</h1>
+            <p class="subtitle">Time-Lock Snack Defense System</p>
+            
+            <div class="header-status">
+                <div class="clock-display" id="clock-display" aria-label="현재 시간">00:00:00</div>
+                <div class="status-badge" id="status-badge">
+                    <span class="badge-dot"></span>
+                    <span class="badge-text" id="status-text">STANDBY</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Time-Lock Panel -->
+        <section class="card physics-item" id="settings-card" aria-labelledby="settings-title">
+            <div class="card-header">
+                <h2 id="settings-title">⏰ 야식 방어 시간 설정</h2>
+            </div>
+            
+            <div class="presets">
+                <button type="button" class="preset-btn" data-start="22:00" data-end="06:00">야식 단골 시간 (22시 ~ 06시)</button>
+                <button type="button" class="preset-btn" data-start="23:30" data-end="05:30">올빼미족 시간 (23시 30분 ~ 05시 30분)</button>
+                <button type="button" class="preset-btn" data-start="00:00" data-end="23:59">24시간 시뮬레이션</button>
+            </div>
+            
+            <div class="settings-grid">
+                <div class="input-group">
+                    <label for="start-time">방어 시작</label>
+                    <input type="time" id="start-time" value="22:00">
+                </div>
+                <div class="input-group">
+                    <label for="end-time">방어 종료</label>
+                    <input type="time" id="end-time" value="06:00">
+                </div>
+                <div class="toggle-group">
+                    <span class="toggle-label">발표 시연 모드</span>
+                    <label class="switch" for="demo-mode">
+                        <input type="checkbox" id="demo-mode" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Bar Panel -->
+        <section class="card physics-item" id="search-card" aria-labelledby="search-title">
+            <div class="card-header">
+                <h2 id="search-title">🍕 야식 주문 검색창</h2>
+            </div>
+            <div class="search-desc">
+                <p>배달앱 주문 전, 먹고 싶은 음식을 검색하여 안전한 메뉴인지 점검하세요.</p>
+            </div>
+            <div class="search-form-group">
+                <div class="input-wrapper" id="search-input-wrapper">
+                    <input type="text" id="food-input" placeholder="치킨, 마라탕, 떡볶이 등 음식을 입력하세요..." autocomplete="off">
+                </div>
+                <button type="button" id="search-btn">검색</button>
+            </div>
+            
+            <div class="delivery-action-group" id="delivery-action-wrapper">
+                <a href="https://www.baemin.com" id="delivery-link" target="_blank" class="delivery-button">배달 앱 주문하러 가기</a>
+            </div>
+            
+            <!-- Result Panel (Shown only when safe food is searched) -->
+            <div class="result-panel" id="result-panel" aria-live="polite">
+                <!-- Content injected dynamically via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Reset Control -->
+    <button type="button" id="restore-btn" class="restore-button" aria-hidden="true">
+        🔄 다시 돌아가기 (정신 차리기)
+    </button>
+
+    <!-- BSOD Fullscreen Intervention Overlay -->
+    <div id="bsod-overlay" class="bsod-container" style="display: none;">
+        <div class="bsod-content">
+            <h1 class="bsod-glitch" data-text=":( 의지력_부족_오류">:( 의지력_부족_오류</h1>
+            <p class="bsod-subtitle">당신의 다이어트 전선에 치명적인 문제(야식 주문 시도)가 감지되어 차단되었습니다.</p>
+            <div class="bsod-details">
+                <p>문제 해결을 위해 다음 정보를 확인하십시오:</p>
+                <ul>
+                    <li>오류 코드: DIET_WILLPOWER_LIMIT_EXCEEDED (0x0000003A)</li>
+                    <li>감지된 위험 요소: <span id="bsod-food-name">치킨</span> (고지방 / 고칼로리 야식)</li>
+                    <li>현재 상태: 강력 야식 방어 가동 중 (DEFENDING)</li>
+                </ul>
+                <div class="bsod-qr-section">
+                    <div class="bsod-qr-code">
+                        <span class="qr-text">🥗</span>
+                    </div>
+                    <p class="bsod-qr-desc">스마트폰 카메라로 이 화면을 보지 말고, 즉시 물 한 컵을 마시거나 스쿼트를 실시해 정신줄을 잡으십시오. 남은 인생 건강 지수가 위험합니다.</p>
+                </div>
+            </div>
+            <div class="bsod-progress-section">
+                <p>의지력 재부팅 중: <span id="bsod-progress-percent">0%</span></p>
+                <div class="bsod-progress-bar">
+                    <div id="bsod-progress-fill" class="bsod-progress-fill"></div>
+                </div>
+            </div>
+            <button type="button" id="bsod-reset-btn" class="bsod-button">
+                🔄 의지력 복구하고 돌아가기 (다시 안먹을게요)
+            </button>
+        </div>
+    </div>
+
+    <!-- Warnings Container for Floating Alerts -->
+    <div id="warnings-container"></div>
+</body>
+</html>

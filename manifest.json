@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "그만 좀 먹어!",
+  "version": "1.0.0",
+  "description": "야식 먹는 시간에 배달 앱 접근을 유쾌하게 방해하고 건강한 음식을 권유합니다.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.baemin.com/*",
+    "*://*.yogiyo.co.kr/*",
+    "*://*.coupangeats.com/*",
+    "*://eats.coupang.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "그만 좀 먹어!"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["index.html", "style.css", "app.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
